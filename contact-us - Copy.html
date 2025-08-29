@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Hotel Imperia : Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Favicon and Meta -->
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+    <link rel="icon" href="images/favicon.png" type="image/x-icon" />
+    <meta name="description" content="Contact Hotel Imperia at Madhurawada, Visakhapatnam for bookings, queries, and customer support." />
+    <meta name="keywords" content="hotel, imperia, visakhapatnam, contact, booking, rooms" />
+    <!--[if lt IE 9]>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+    <![endif]-->
+
+    <!-- UNIVERSAL CUSTOM PALETTE STYLE AND ALIGNMENT -->
+    <style>
+         :root {
+            --color-burgundy: #800020;
+            --color-beige: #FAF3E3;
+            --color-green: #31572C;
+            --color-gold: #be9b65;
+            --color-white: #FFFFFF;
+            --color-softgold: #FFDFA5;
+            --color-dark: #2a2a2a;
+        }
+        /* Reset and base */
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--color-beige);
+            color: var(--color-dark);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        a:hover,
+        a:focus {
+            color: var(--color-gold);
+        }
+        
+        ul {
+            padding-left: 0;
+            list-style: none;
+            margin: 0;
+        }
+        /* PAGE WRAPPER */
+        
+        .page-wrapper {
+            min-height: 100vh;
+            background: var(--color-beige);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        /* CONTAINER */
+        
+        .auto-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        /* HEADER TOP */
+        
+        .header-top {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            font-size: 0.9rem;
+            padding: 8px 0;
+        }
+        
+        .header-top .auto-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-top .top-info li {
+            display: inline-block;
+            margin-right: 24px;
+            font-weight: 500;
+        }
+        
+        .header-top .top-info li:last-child {
+            margin-right: 0;
+        }
+        
+        .header-top .top-info li a {
+            color: var(--color-softgold);
+        }
+        /* HEADER UPPER */
+        
+        .header-upper {
+            background: var(--color-burgundy);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 0;
+        }
+        
+        .main-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* LOGO */
+        
+        .logo img {
+            max-height: 66px;
+            display: block;
+        }
+        /* NAVIGATION */
+        
+        .nav-box {
+            flex-grow: 1;
+            margin-left: 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        
+        nav.main-menu ul.navigation {
+            display: flex;
+            gap: 28px;
+            margin: 0;
+        }
+        
+        nav.main-menu ul.navigation li a {
+            color: var(--color-softgold) !important;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 8px 18px;
+            display: inline-block;
+            transition: background 0.25s ease, color 0.18s ease;
+        }
+        
+        nav.main-menu ul.navigation li.current a,
+        nav.main-menu ul.navigation li a:hover,
+        nav.main-menu ul.navigation li a:focus {
+            background: var(--color-gold);
+            color: var(--color-burgundy) !important;
+            box-shadow: 0 0 8px var(--color-gold);
+        }
+        /* Banner Section */
+        
+        .inner-banner {
+            position: relative;
+            min-height: 270px;
+            display: flex;
+            align-items: center;
+            color: var(--color-burgundy);
+            text-align: center;
+            background: var(--color-beige);
+        }
+        
+        .inner-banner .image-layer {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center center;
+            filter: brightness(0.78);
+            z-index: 0;
+        }
+        
+        .inner-banner .auto-container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .inner-banner .subtitle {
+            color: var(--color-gold);
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+        
+        .inner-banner h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--color-green);
+            letter-spacing: 5px;
+            margin: 0;
+        }
+        /* CONTACT MAP */
+        
+        .contact-map {
+            margin-top: 0;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--color-gold);
+            height: 450px;
+            width: 100%;
+        }
+        /* CONTACT FORM WRAPPER */
+        
+        .contact-form-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            border-radius: 10px;
+            border: 2px solid var(--color-gold);
+            margin-bottom: 80px;
+            background: var(--color-white);
+            max-width: 1000px;
+            box-shadow: 0 9px 35px rgba(128, 0, 32, 0.06);
+            margin-left: auto;
+            margin-right: auto;
+            overflow: hidden;
+        }
+        /* FORM SECTION */
+        
+        .contact-form-section {
+            flex: 1 1 400px;
+            padding: 48px 40px;
+            background: var(--color-beige);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 2px solid var(--color-gold);
+            min-width: 320px;
+        }
+        
+        .contact-form-section .title-box h2 {
+            color: var(--color-burgundy);
+            font-weight: 700;
+            font-size: 2.4rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .contact-form-section .desc {
+            color: var(--color-green);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+        /* FORM LABELS */
+        
+        .contact-form-section label.form-label {
+            color: var(--color-green);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        /* FORM CONTROLS */
+        
+        .contact-form-section input.form-control,
+        .contact-form-section textarea.form-control {
+            border-radius: 6px;
+            border: 1.5px solid var(--color-gold);
+            background: var(--color-white);
+            color: var(--color-dark);
+            font-size: 1rem;
+            padding: 12px 14px;
+            width: 100%;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .contact-form-section input.form-control:focus,
+        .contact-form-section textarea.form-control:focus {
+            border-color: var(--color-green);
+            background: var(--color-beige);
+            outline: none;
+            box-shadow: 0 0 6px var(--color-green);
+        }
+        /* FORM GROUP MARGIN */
+        
+        .mb-3,
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+        /* BUTTON */
+        
+        .highlight-btn-box {
+            margin-top: 24px;
+            text-align: left;
+        }
+        
+        .highlight-btn-box .btn-primary {
+            background: var(--color-green);
+            color: var(--color-softgold);
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 36px;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 16px rgba(49, 87, 44, 0.09);
+            cursor: pointer;
+            transition: background 0.27s ease, color 0.22s ease, box-shadow 0.22s ease;
+            letter-spacing: 0.04em;
+        }
+        
+        .highlight-btn-box .btn-primary:hover,
+        .highlight-btn-box .btn-primary:focus {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            box-shadow: 0 7px 22px rgba(128, 0, 32, 0.11);
+            outline: none;
+        }
+        /* IMAGE SECTION */
+        
+        .image-section {
+            flex: 1 1 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 30px;
+            background: var(--color-white);
+            min-width: 320px;
+        }
+        
+        .image-section img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 2px 14px rgba(49, 87, 44, 0.1);
+            height: auto;
+            display: block;
+        }
+        /* FOOTER */
+        
+        .main-footer {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+        
+        .main-footer .upper-section {
+            background: var(--color-burgundy);
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 20px;
+        }
+        
+        .main-footer .footer-col {
+            margin-bottom: 16px;
+        }
+        
+        .main-footer .footer-col.info-col ul {
+            font-size: 0.95rem;
+            color: var(--color-softgold);
+        }
+        
+        .main-footer .footer-col.info-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .main-footer .footer-col.info-col ul li a {
+            color: var(--color-softgold);
+            transition: color 0.2s ease;
+        }
+        
+        .main-footer .footer-col.info-col ul li a:hover,
+        .main-footer .footer-col.info-col ul li a:focus {
+            color: var(--color-gold);
+            text-decoration: underline;
+        }
+        
+        .main-footer .footer-col.links-col ul.links li {
+            margin-bottom: 10px;
+        }
+        
+        .main-footer .footer-col.links-col ul.links li a {
+            color: var(--color-gold);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        
+        .main-footer .footer-col.links-col ul.links li a:hover,
+        .main-footer .footer-col.links-col ul.links li a:focus {
+            color: var(--color-softgold);
+            text-decoration: underline wavy;
+        }
+        
+        .main-footer .footer-bottom {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 14px 0 10px;
+            margin-top: 4px;
+        }
+        /* Scroll to top button */
+        
+        .scroll-to-top {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            right: 32px;
+            bottom: 32px;
+            border-radius: 50%;
+            box-shadow: 0 3px 14px rgba(190, 155, 101, 0.19);
+            width: 42px;
+            height: 42px;
+            text-align: center;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            cursor: pointer;
+            transition: background 0.19s ease;
+            z-index: 9999;
+        }
+        
+        .scroll-to-top:hover {
+            background: var(--color-green);
+            color: var(--color-softgold);
+        }
+        /* RESPONSIVE ADJUSTMENTS */
+        
+        @media (max-width: 991.98px) {
+            .header-top .auto-container {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+            .nav-box {
+                margin-left: 20px;
+            }
+            nav.main-menu ul.navigation {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .contact-form-wrapper {
+                flex-direction: column;
+                max-width: 90vw;
+                margin-bottom: 40px;
+            }
+            .contact-form-section {
+                border-right: none;
+                border-bottom: 2px solid var(--color-gold);
+                padding: 30px 28px;
+                min-width: 100%;
+            }
+            .image-section {
+                padding: 30px 28px;
+                min-width: 100%;
+            }
+            .inner-banner h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 550px) {
+            .inner-banner h1 {
+                font-size: 1.6rem;
+                letter-spacing: 2px;
+            }
+            .contact-form-section .title-box h2 {
+                font-size: 1.85rem;
+            }
+            .highlight-btn-box .btn-primary {
+                font-size: 1rem;
+                padding: 10px 28px;
+            }
+            .nav-box {
+                margin-left: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="header-top">
+                <div class="auto-container">
+                    <div class="top-left">
+                        <ul class="top-info">
+                            <li><i class="icon far fa-clock"></i> Check In - CheckOut Time: 12:00 pm to 11:00am</li>
+                        </ul>
+                    </div>
+                    <div class="top-right">
+                        <ul class="top-info">
+                            <li><a href="tel:9505366688"><i class="icon far fa-phone"></i> +91 9505366688</a></li>
+                            <li><a href="mailto:kongaraconventions@gmail.com"><i class="icon far fa-envelope"></i> kongaraconventions@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="header-upper">
+                <div class="auto-container">
+                    <div class="main-box">
+                        <div class="logo-box">
+                            <div class="logo">
+                                <a href="/" title="Hotel Imperia"><img src="images/logo.png" alt="Hotel Imperia Logo" /></a>
+                            </div>
+                        </div>
+                        <div class="nav-box">
+                            <nav class="main-menu">
+                                <ul class="navigation">
+                                    <li><a href="/">Home</a></li>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="menu.html">Menu</a></li>
+                                    <li><a href="gallery.html">Gallery</a></li>
+                                    <li class="current"><a href="contact-us.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Banner -->
+        <section class="inner-banner">
+            <div class="image-layer" style="background-image: url(images/background/banner-image-4.jpg);"></div>
+            <div class="auto-container">
+                <div class="inner">
+                    <div class="subtitle"><span>any query ?</span></div>
+                    <div class="pattern-image"><img src="images/icons/separator.svg" alt="section-separator" /></div>
+                    <h1><span class="highlight-contact">Contact Us</span></h1>
+                </div>
+            </div>
+        </section>
+        <style>
+            .highlight-contact {
+                color: #be9b65 !important;
+            }
+        </style>
+
+
+        <!-- Google MAP -->
+        <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15193.04069116925!2d83.3561376!3d17.8264345!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a395bc29c3f508d%3A0x8638ad86bfc8b81c!2sTreebo%20Imperia%2C%20Kommadi!5e0!3m2!1sen!2sin!4v1733394194688!5m2!1sen!2sin"
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <!-- Contact Form Section -->
+        <section class="auto-container">
+            <div class="contact-form-wrapper">
+                <div class="contact-form-section">
+                    <div class="title-box centered mb-4">
+                        <h2>Contact Us Directly</h2>
+                        <div class="desc">Got a question? Reach out and we’ll reply soon!</div>
+                    </div>
+                    <form name="contactform" method="post" action="#">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name <span style="color:red">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="e.g. +91 12345 67890" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address <span style="color:red">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject <span style="color:red">*</span></label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject of your message" required />
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Message <span style="color:red">*</span></label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+                        </div>
+                        <div class="highlight-btn-box">
+                            <button type="submit" class="btn btn-primary px-4 py-2 fw-bold" aria-label="Send Message">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="image-section">
+                    <img src="images/resource/restaurant.png" alt="Restaurant Image" />
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN FOOTER -->
+        <footer class="main-footer">
+            <div class="upper-section">
+                <div class="auto-container">
+                    <div class="row clearfix" style="display:flex; flex-wrap:wrap; gap: 24px; justify-content: space-between;">
+                        <div class="footer-col info-col" style="flex:1 1 350px; min-width:280px;">
+                            <div class="inner">
+                                <div class="content">
+                                    <div class="logo">
+                                        <a href="/" title="Hotel Imperia"><img src="images/logo.png" alt="Hotel Imperia Logo" /></a>
+                                    </div>
+                                    <div class="info">
+                                        <ul>
+                                            <li>STBL Theatres Complex, Kommadi Junction, Madhurawada, Visakhapatnam. 530048</li>
+                                            <li><a href="mailto:kongaraconventions@gmail.com">kongaraconventions@gmail.com</a></li>
+                                            <li><a href="tel:9505366688">+91 9505366688</a></li>
+                                            <li>Check In - CheckOut Time<br />12:00 pm to 11:00am</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-col links-col" style="flex:1 1 180px; min-width:160px;">
+                            <div class="inner">
+                                <ul class="links">
+                                    <li><a href="/">Home</a></li>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="menu.html">Menu</a></li>
+                                    <li><a href="gallery.html">Gallery</a></li>
+                                    <li><a href="contact-us.html">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer-col links-col last" style="flex:1 1 180px; min-width:160px;">
+                            <div class="inner">
+                                <ul class="links">
+                                    <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+                                    <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+                                    <li><a href="https://maps.app.goo.gl/FzvLHE1xrTZ4JQmz5" target="_blank" rel="noopener">Google Map</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="auto-container" style="text-align:center;">
+                    <div class="copyright">
+                        &copy;
+                        <script>
+                            document.write(new Date().getFullYear());
+                        </script> Hotel Imperia. All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <div class="scroll-to-top scroll-to-target" data-target="html" title="Back to Top" role="button" tabindex="0">
+            <span aria-hidden="true">&#8593;</span>
+            <span class="sr-only"></span>
+        </div>
+
+
+        <!-- JS Scripts -->
+        <script src="js/jquery.js"></script>
+        <script src="js/popper.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/jquery-ui.js"></script>
+        <script src="js/jquery.fancybox.js"></script>
+        <script src="js/swiper.js"></script>
+        <script src="js/owl.js"></script>
+        <script src="js/appear.js"></script>
+        <script src="js/wow.js"></script>
+        <script src="js/custom-script.js"></script>
+</body>
+
+</html>

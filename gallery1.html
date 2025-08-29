@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Hotel Imperia : Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    <style>
+         :root {
+            --color-burgundy: #800020;
+            --color-beige: #FAF3E3;
+            --color-green: #31572C;
+            --color-gold: #be9b65;
+            --color-white: #FFFFFF;
+            --color-softgold: #FFDFA5;
+            --color-dark: #2a2a2a;
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--color-beige);
+            color: var(--color-dark);
+        }
+        
+        a {
+            color: var(--color-green);
+            text-decoration: none;
+        }
+        
+        a:hover,
+        a:focus {
+            color: var(--color-burgundy);
+            outline: none;
+        }
+        
+        .auto-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        /* HEADER/Top Bar */
+        
+        .header-top {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            font-size: 0.9rem;
+            padding: 8px 0;
+            animation: fadeDown 1s;
+        }
+        
+        .header-top .auto-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .header-top ul.top-info li {
+            margin-right: 24px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .header-top ul.top-info li a {
+            color: var(--color-softgold);
+        }
+        
+        .main-header {
+            background: var(--color-burgundy);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 16px 0;
+            animation: fadeDown 1s;
+        }
+        
+        .main-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo img {
+            max-height: 66px;
+            display: block;
+        }
+        
+        nav.main-menu ul.navigation {
+            display: flex;
+            gap: 26px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        
+        nav.main-menu ul.navigation li a {
+            color: var(--color-softgold);
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: background 0.22s, color 0.22s, box-shadow 0.23s;
+            display: inline-block;
+        }
+        
+        nav.main-menu ul.navigation li.current a,
+        nav.main-menu ul.navigation li a:hover,
+        nav.main-menu ul.navigation li a:focus {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            box-shadow: 0 3px 17px rgba(190, 155, 101, 0.12);
+            outline: none;
+        }
+        /* === Gallery Section === */
+        
+        .gallery-banner {
+            background: var(--color-white);
+            border-radius: 12px;
+            margin: 52px auto 22px auto;
+            max-width: 1100px;
+            padding: 48px 16px 32px 16px;
+            text-align: center;
+            box-shadow: 0 6px 24px rgba(128, 0, 32, 0.08);
+            animation: fadeInUp 1.1s;
+        }
+        
+        .gallery-banner .subtitle {
+            color: var(--color-gold);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .gallery-banner h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--color-burgundy);
+            letter-spacing: 5px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+            margin: 0 auto 90px auto;
+            max-width: 1100px;
+            animation: fadeInUp 1.2s;
+        }
+        
+        .gallery-item {
+            background: var(--color-white);
+            border-radius: 14px;
+            box-shadow: 0 8px 36px rgba(49, 87, 44, 0.12);
+            overflow: hidden;
+            transition: transform 0.38s cubic-bezier(.2, .82, .42, 1.2), box-shadow 0.32s;
+            position: relative;
+        }
+        
+        .gallery-item:hover,
+        .gallery-item:focus-within {
+            transform: translateY(-10px) scale(1.025);
+            box-shadow: 0 18px 56px rgba(49, 87, 44, 0.22);
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid var(--color-gold);
+            transition: opacity 0.22s;
+        }
+        
+        .gallery-item img:hover {
+            opacity: 0.95;
+            filter: saturate(1.18) brightness(1.06);
+        }
+        
+        .desc {
+            padding: 16px 22px;
+            text-align: center;
+            color: var(--color-green);
+            font-size: 1.08rem;
+            font-weight: 600;
+        }
+        
+        .gallery-btn {
+            margin: 20px auto 0 auto;
+            display: inline-block;
+            padding: 13px 36px;
+            background: var(--color-green);
+            color: var(--color-softgold);
+            border: none;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 13px rgba(49, 87, 44, 0.13);
+            cursor: pointer;
+            transition: background 0.25s, color 0.17s, box-shadow .24s;
+        }
+        
+        .gallery-btn:hover,
+        .gallery-btn:focus {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            outline: none;
+            box-shadow: 0 10px 26px rgba(190, 155, 101, 0.17);
+        }
+        /* === Footer === */
+        
+        .main-footer {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            padding: 40px 16px 20px 16px;
+            font-size: 1rem;
+            animation: fadeInUp 1.1s;
+        }
+        
+        .main-footer .auto-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+            align-items: flex-start;
+        }
+        
+        .footer-col {
+            flex: 1 1 280px;
+            min-width: 220px;
+        }
+        
+        .footer-col.info-col ul {
+            margin-top: 18px;
+        }
+        
+        .footer-col.info-col ul li {
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+        
+        .footer-col.info-col ul li a {
+            color: var(--color-softgold);
+            transition: color 0.2s;
+        }
+        
+        .footer-col.info-col ul li a:hover,
+        .footer-col.info-col ul li a:focus {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+        
+        .footer-col.links-col ul.links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col.links-col ul.links li a {
+            color: var(--color-softgold);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        
+        .footer-col.links-col ul.links li a:hover,
+        .footer-col.links-col ul.links li a:focus {
+            color: var(--color-white);
+            text-decoration: underline wavy;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            font-weight: 600;
+            padding: 16px 8px 12px 8px;
+            margin-top: 12px;
+            font-size: 0.98rem;
+        }
+        /* Scroll to top */
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 34px;
+            right: 34px;
+            width: 44px;
+            height: 44px;
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.7em;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(190, 155, 101, 0.26);
+            z-index: 9999;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        .scroll-to-top:hover,
+        .scroll-to-top:focus {
+            background: var(--color-green);
+            color: var(--color-softgold);
+        }
+        /* Animations */
+        
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 992px) {
+            .main-box,
+            .main-footer .auto-container {
+                flex-direction: column;
+                gap: 18px;
+                align-items: center;
+            }
+            .gallery-grid {
+                gap: 18px;
+            }
+            .footer-col {
+                margin-bottom: 28px;
+                min-width: 180px;
+            }
+        }
+        
+        @media (max-width: 650px) {
+            .gallery-banner h1 {
+                font-size: 2.1rem;
+            }
+            .gallery-item img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Header Top -->
+        <div class="header-top">
+            <div class="auto-container">
+                <ul class="top-info">
+                    <li><i class="icon far fa-clock"></i>Check In - CheckOut Time: 12:00 pm to 11:00 am</li>
+                </ul>
+                <ul class="top-info">
+                    <li><a href="tel:+919505366688"><i class="icon far fa-phone"></i> +91 9505366688</a></li>
+                    <li><a href="mailto:kongaraconventions@gmail.com"><i class="icon far fa-envelope"></i> kongaraconventions@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <header class="main-header">
+            <div class="auto-container">
+                <div class="main-box">
+                    <div class="logo-box">
+                        <a href="/" title="Hotel Imperia"><img src="images/logo.png" alt="Hotel Imperia Logo" /></a>
+                    </div>
+                    <nav class="main-menu" aria-label="Primary Navigation">
+                        <ul class="navigation">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="menu.html">Menu</a></li>
+                            <li class="current"><a href="gallery.html" aria-current="page">Gallery</a></li>
+                            <li><a href="contact-us.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Gallery Banner -->
+        <section class="gallery-banner">
+            <div class="subtitle">Explore Our Memories</div>
+            <h1>Gallery</h1>
+            <div class="pattern-image"><img src="images/icons/separator.svg" alt="section-separator" style="margin:20px auto 0 auto;" /></div>
+        </section>
+
+        <!-- Responsive Gallery Grid -->
+        <div class="gallery-grid auto-container" aria-label="Image Gallery">
+            <!-- Repeat/add images as needed -->
+            <div class="gallery-item" tabindex="0">
+                <img src="images/gallery/photo1.jpg" alt="Restaurant Ambience">
+                <div class="desc">Fine dining atmosphere at Hotel Imperia</div>
+            </div>
+            <div class="gallery-item" tabindex="0">
+                <img src="images/gallery/photo2.jpg" alt="Special Dish">
+                <div class="desc">Our signature chef’s special</div>
+            </div>
+            <div class="gallery-item" tabindex="0">
+                <img src="images/gallery/photo3.jpg" alt="Cozy Space">
+                <div class="desc">Elegant and comfortable seating</div>
+            </div>
+            <div class="gallery-item" tabindex="0">
+                <img src="images/gallery/photo4.jpg" alt="Event Setup">
+                <div class="desc">Setups for special occasions</div>
+            </div>
+            <div class="gallery-item" tabindex="0">
+                <img src="images/gallery/photo5.jpg" alt="Family Gathering">
+                <div class="desc">Perfect for family celebrations</div>
+            </div>
+            <div class="gallery-item" tabindex="0">
+                <img src="images/gallery/photo6.jpg" alt="Dining Table Decor">
+                <div class="desc">Table settings that impress</div>
+            </div>
+            <!-- Add more gallery items as you wish -->
+        </div>
+
+        <!-- Optional "View More" Button Example (link as needed) -->
+        <div class="auto-container" style="text-align:center; margin-bottom:64px;">
+            <a href="gallery-full.html" class="gallery-btn">View More Photos</a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="auto-container">
+                <div class="footer-col info-col">
+                    <div class="logo">
+                        <a href="/" title="Hotel Imperia"><img src="images/logo.png" alt="Hotel Imperia Logo" /></a>
+                    </div>
+                    <ul>
+                        <li>STBL Theatres Complex, Kommadi Junction, Madhurawada, Visakhapatnam. 530048</li>
+                        <li><a href="mailto:kongaraconventions@gmail.com">kongaraconventions@gmail.com</a></li>
+                        <li><a href="tel:+919505366688">+91 9505366688</a></li>
+                        <li>Check In - CheckOut Time<br />12:00 pm to 11:00 am</li>
+                    </ul>
+                </div>
+                <div class="footer-col links-col">
+                    <ul class="links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="gallery.html" class="current">Gallery</a></li>
+                        <li><a href="contact-us.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col links-col last">
+                    <ul class="links">
+                        <li><a href="#" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="#" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://maps.app.goo.gl/FzvLHE1xrTZ4JQmz5" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy;
+                <script>
+                    document.write(new Date().getFullYear());
+                </script> Hotel Imperia. All Rights Reserved.
+            </div>
+        </footer>
+
+        <!-- Scroll to top button -->
+        <div class="scroll-to-top scroll-to-target" data-target="html" title="Back to Top" role="button" tabindex="0" aria-label="Scroll to top">
+            <span aria-hidden="true">&#8593;</span>
+            <span class="sr-only">Scroll to top</span>
+        </div>
+    </div>
+
+    <!-- JS for scroll-to-top and simple fade-in effect -->
+    <script>
+        // Scroll to top button
+        const scrollBtn = document.querySelector('.scroll-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.display = 'flex';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Optionally, fade-in gallery items on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.gallery-item');
+            const onScroll = () => {
+                const trigger = window.innerHeight * 0.95;
+                items.forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    if (rect.top < trigger) item.style.opacity = 1;
+                });
+            };
+            items.forEach(item => {
+                item.style.opacity = 0;
+                item.style.transition = "opacity 0.7s ease";
+            });
+            window.addEventListener('scroll', onScroll);
+            onScroll();
+        });
+    </script>
+</body>
+
+</html>

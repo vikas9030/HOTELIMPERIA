@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Hotel Imperia : Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+    <link rel="icon" href="images/favicon.png" type="image/x-icon" />
+    <meta name="description" content="Learn more about Hotel Imperia at Madhurawada, Visakhapatnam, including our history, values, and services." />
+    <meta name="keywords" content="hotel, imperia, visakhapatnam, contact, booking, rooms" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <style>
+         :root {
+            --color-burgundy: #800020;
+            --color-beige: #FAF3E3;
+            --color-green: #31572C;
+            --color-gold: #be9b65;
+            --color-white: #FFFFFF;
+            --color-softgold: #FFDFA5;
+            --color-dark: #2a2a2a;
+        }
+        /* Reset and base */
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--color-beige);
+            color: var(--color-dark);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        a:hover,
+        a:focus {
+            color: var(--color-gold);
+        }
+        
+        ul {
+            padding-left: 0;
+            list-style: none;
+            margin: 0;
+        }
+        /* PAGE WRAPPER */
+        
+        .page-wrapper {
+            min-height: 100vh;
+            background: var(--color-beige);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        /* CONTAINER */
+        
+        .auto-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        /* HEADER TOP */
+        
+        .header-top {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            font-size: 0.9rem;
+            padding: 8px 0;
+        }
+        
+        .header-top .auto-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-top .top-info li {
+            display: inline-block;
+            margin-right: 24px;
+            font-weight: 500;
+        }
+        
+        .header-top .top-info li:last-child {
+            margin-right: 0;
+        }
+        
+        .header-top .top-info li a {
+            color: var(--color-softgold);
+        }
+        /* HEADER UPPER */
+        
+        .header-upper {
+            background: var(--color-burgundy);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 0;
+        }
+        
+        .main-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* LOGO */
+        
+        .logo img {
+            max-height: 66px;
+            display: block;
+        }
+        /* === Fact Counters === */
+        
+        .fact-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 56px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        
+        .fact-block {
+            background: var(--color-gold);
+            color: var(--color-white);
+            padding: 38px 28px;
+            border-radius: 16px;
+            box-shadow: 0 10px 36px rgba(128, 0, 32, 0.22);
+            flex: 1 1 220px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+        }
+        
+        .fact-block:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 48px rgba(128, 0, 32, 0.34);
+        }
+        
+        .fact-num {
+            font-size: 3.8rem;
+            font-weight: 900;
+            letter-spacing: 3.4px;
+        }
+        
+        .fact-label {
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+        }
+        /* NAVIGATION */
+        
+        .nav-box {
+            flex-grow: 1;
+            margin-left: 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        
+        nav.main-menu ul.navigation {
+            display: flex;
+            gap: 28px;
+            margin: 0;
+        }
+        
+        nav.main-menu ul.navigation li a {
+            color: var(--color-softgold) !important;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 8px 18px;
+            display: inline-block;
+            transition: background 0.25s ease, color 0.18s ease;
+        }
+        
+        nav.main-menu ul.navigation li.current a,
+        nav.main-menu ul.navigation li a:hover,
+        nav.main-menu ul.navigation li a:focus {
+            background: var(--color-gold);
+            color: var(--color-burgundy) !important;
+            box-shadow: 0 0 8px var(--color-gold);
+        }
+        /* FORM LABELS */
+        
+        .contact-form-section label.form-label {
+            color: var(--color-green);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        /* FORM CONTROLS */
+        
+        .contact-form-section input.form-control,
+        .contact-form-section textarea.form-control {
+            border-radius: 6px;
+            border: 1.5px solid var(--color-gold);
+            background: var(--color-white);
+            color: var(--color-dark);
+            font-size: 1rem;
+            padding: 12px 14px;
+            width: 100%;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .contact-form-section input.form-control:focus,
+        .contact-form-section textarea.form-control:focus {
+            border-color: var(--color-green);
+            background: var(--color-beige);
+            outline: none;
+            box-shadow: 0 0 6px var(--color-green);
+        }
+        /* FORM GROUP MARGIN */
+        
+        .mb-3,
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+        /* BUTTON */
+        
+        .highlight-btn-box {
+            margin-top: 24px;
+            text-align: left;
+        }
+        
+        .highlight-btn-box .btn-primary {
+            background: var(--color-green);
+            color: var(--color-softgold);
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 36px;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 16px rgba(49, 87, 44, 0.09);
+            cursor: pointer;
+            transition: background 0.27s ease, color 0.22s ease, box-shadow 0.22s ease;
+            letter-spacing: 0.04em;
+        }
+        
+        .highlight-btn-box .btn-primary:hover,
+        .highlight-btn-box .btn-primary:focus {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            box-shadow: 0 7px 22px rgba(128, 0, 32, 0.11);
+            outline: none;
+        }
+        /* IMAGE SECTION */
+        
+        .image-section {
+            flex: 1 1 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 30px;
+            background: var(--color-white);
+            min-width: 320px;
+        }
+        
+        .image-section img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 2px 14px rgba(49, 87, 44, 0.1);
+            height: auto;
+            display: block;
+        }
+        /* FOOTER */
+        
+        .main-footer {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+        
+        .main-footer .upper-section {
+            background: var(--color-burgundy);
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 20px;
+        }
+        
+        .main-footer .footer-col {
+            margin-bottom: 16px;
+        }
+        
+        .main-footer .footer-col.info-col ul {
+            font-size: 0.95rem;
+            color: var(--color-softgold);
+        }
+        
+        .main-footer .footer-col.info-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .main-footer .footer-col.info-col ul li a {
+            color: var(--color-softgold);
+            transition: color 0.2s ease;
+        }
+        
+        .main-footer .footer-col.info-col ul li a:hover,
+        .main-footer .footer-col.info-col ul li a:focus {
+            color: var(--color-gold);
+            text-decoration: underline;
+        }
+        
+        .main-footer .footer-col.links-col ul.links li {
+            margin-bottom: 10px;
+        }
+        
+        .main-footer .footer-col.links-col ul.links li a {
+            color: var(--color-gold);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        
+        .main-footer .footer-col.links-col ul.links li a:hover,
+        .main-footer .footer-col.links-col ul.links li a:focus {
+            color: var(--color-softgold);
+            text-decoration: underline wavy;
+        }
+        
+        .main-footer .footer-bottom {
+            background: var(--color-burgundy);
+            color: var(--color-softgold);
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 14px 0 10px;
+            margin-top: 4px;
+        }
+        /* Scroll to top button */
+        
+        .scroll-to-top {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            right: 32px;
+            bottom: 32px;
+            border-radius: 50%;
+            box-shadow: 0 3px 14px rgba(190, 155, 101, 0.19);
+            width: 42px;
+            height: 42px;
+            text-align: center;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            cursor: pointer;
+            transition: background 0.19s ease;
+            z-index: 9999;
+        }
+        
+        .scroll-to-top:hover {
+            background: var(--color-green);
+            color: var(--color-softgold);
+        }
+        /* === Animations === */
+        
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .theme-hero-section {
+            background: #800020;
+            color: #fff;
+            text-align: center;
+            border-radius: 1.6em;
+            padding: 54px 16px 56px 16px;
+            margin: 0 auto 50px auto;
+            max-width: 1170px;
+            box-shadow: 0 6px 32px rgba(128, 0, 32, 0.10);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theme-hero-flavor {
+            color: #FFDFA5;
+            font-weight: 700;
+            font-size: 1.08em;
+            letter-spacing: 0.18em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .theme-hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0 32px 0;
+            gap: 7px;
+        }
+        
+        .theme-hero-divider span {
+            width: 17px;
+            height: 1.6px;
+            background: #be9b65;
+            border-radius: 2px;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        
+        .theme-hero-main {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.5em;
+            margin: 0 0 17px 0;
+            color: #fff;
+            letter-spacing: 0.01em;
+            text-shadow: 0 1.5px 8px #0000001A;
+        }
+        
+        .theme-hero-subtitle {
+            font-size: 1.22em;
+            color: #FFDFA5;
+            font-weight: 400;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        /* Card row - responsive flex */
+        
+        .theme-hero-cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 44px auto 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .theme-hero-card {
+            background: #fff;
+            border-radius: 1.3em;
+            box-shadow: 0 3px 22px 0 rgba(190, 155, 101, .11);
+            width: 310px;
+            max-width: 92vw;
+            margin: 0 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0.93) translateY(36px);
+            opacity: 0;
+            animation: cardIn 0.85s cubic-bezier(.38, .68, .44, 1.08) forwards;
+            animation-delay: var(--delay, 0s);
+            transition: box-shadow 0.18s, transform 0.22s;
+            border: 3px solid transparent;
+            position: relative;
+        }
+        
+        .theme-hero-card:nth-child(1) {
+            animation-delay: 0.11s;
+        }
+        
+        .theme-hero-card:nth-child(2) {
+            animation-delay: 0.28s;
+        }
+        
+        .theme-hero-card:nth-child(3) {
+            animation-delay: 0.45s;
+        }
+        
+        .theme-hero-card:focus,
+        .theme-hero-card:hover {
+            box-shadow: 0 8px 36px 0 rgba(190, 155, 101, .23);
+            border-color: #FFDFA5;
+            transform: scale(1.02) translateY(-2px);
+            z-index: 5;
+            outline: none;
+        }
+        
+        @keyframes cardIn {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .card-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background-size: cover;
+            background-position: center;
+            display: block;
+            margin-bottom: 0;
+        }
+        
+        .card-label {
+            font-size: 1.17em;
+            font-weight: 600;
+            color: #800020;
+            margin: 24px 0 8px 0;
+            letter-spacing: 0.01em;
+        }
+        
+        .card-btn {
+            display: inline-block;
+            margin-bottom: 22px;
+            padding: 10px 38px;
+            color: #fff;
+            background: linear-gradient(87deg, #be9b65 15%, #31572C 96%);
+            border: none;
+            border-radius: 27px;
+            font-size: 1.08em;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            box-shadow: 0 2px 11px rgba(49, 87, 44, 0.12);
+            transition: background 0.17s, color 0.08s, transform 0.13s;
+            cursor: pointer;
+        }
+        
+        .card-btn:hover,
+        .card-btn:focus {
+            background: #800020;
+            color: #FFDFA5;
+            outline: none;
+            transform: scale(1.06);
+        }
+        /* START: CAROUSEL STYLES */
+        
+        .main-slider-section {
+            position: relative;
+        }
+        
+        .main-slider {
+            /* This ensures the slider doesn't have unintended overflow issues */
+            overflow: hidden;
+        }
+        
+        .main-slider .swiper-slide {
+            height: 550px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .main-slider .swiper-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .carousel-caption {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            color: var(--color-white);
+        }
+        /* ----- PHOTO ANIMATION SECTION (like your sample) ------ */
+        
+        .feature-showcase {
+            max-width: 1180px;
+            margin: 0 auto 44px auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 4vw;
+            padding: 38px 2vw 28px 2vw;
+            background: var(--color-beige);
+            border-radius: 1.8em;
+            box-shadow: 0 4px 34px rgba(49, 87, 44, 0.07);
+            min-height: 340px;
+            position: relative;
+        }
+        
+        .feature-card {
+            flex: 1 1 0;
+            background: var(--color-white);
+            box-shadow: 0 2px 16px rgba(128, 0, 32, 0.07);
+            border-radius: 1.4em;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0.92) translateY(40px);
+            opacity: 0;
+            animation: featureIn 1.2s cubic-bezier(.33, .97, .59, 1.04) forwards;
+            animation-delay: var(--delay, 0s);
+            transition: box-shadow 0.19s, transform 0.23s;
+            z-index: 1;
+            min-width: 310px;
+            max-width: 370px;
+            margin-bottom: 0;
+            border: 4px solid transparent;
+            outline: none;
+            position: relative;
+        }
+        
+        .feature-card:focus,
+        .feature-card:hover {
+            box-shadow: 0 8px 32px rgba(49, 87, 44, 0.18), 0 0 0 5px var(--color-gold);
+            border-color: var(--color-gold);
+            transform: scale(1.025) translateY(-2px);
+            z-index: 3;
+        }
+        
+        @keyframes featureIn {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .feature-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+            border-radius: 0 0 1.4em 1.4em;
+            margin-bottom: 0;
+        }
+        
+        .feature-content {
+            padding: 29px 2vw 19px 2vw;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .feature-title {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: var(--color-burgundy);
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        
+        .feature-card .view-menu-link {
+            color: var(--color-green);
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            font-size: 1em;
+            padding: 8px 0 0 0;
+            display: inline-block;
+            transition: color 0.16s, text-shadow 0.19s;
+        }
+        
+        .feature-card .view-menu-link:hover,
+        .feature-card .view-menu-link:focus {
+            color: var(--color-burgundy);
+            text-shadow: 0 2px 8px #FFDFA5BB;
+            outline: none;
+        }
+        
+        .top-notch-section {
+            background: var(--color-burgundy, #800020);
+            color: var(--color-white, #fff);
+            padding: 56px 18px 45px 18px;
+            margin: 0 auto 40px auto;
+            text-align: center;
+            border-radius: 1.6em;
+            max-width: 960px;
+            box-shadow: 0 4px 28px 0 rgba(128, 0, 32, 0.10);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .top-notch-flavor {
+            color: var(--color-gold, #be9b65);
+            font-weight: 700;
+            font-size: 1.09em;
+            letter-spacing: 0.19em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+        }
+        
+        .top-notch-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0 28px 0;
+            gap: 7px;
+        }
+        
+        .top-notch-divider span {
+            width: 18px;
+            height: 1.5px;
+            background: var(--color-gold, #be9b65);
+            border-radius: 1.5px;
+            display: inline-block;
+            margin: 0 6px;
+        }
+        
+        .top-notch-main {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.7em;
+            margin: 0 0 17px 0;
+            letter-spacing: 0.02em;
+            color: var(--color-white, #fff);
+            text-shadow: 0 2px 9px #0002;
+        }
+        
+        .top-notch-subtitle {
+            font-size: 1.19em;
+            color: var(--color-softgold, #FFDFA5);
+            font-weight: 400;
+            margin-bottom: 4px;
+            line-height: 1.6;
+        }
+        /* Add animation to caption for active slide */
+        
+        .swiper-slide-active .carousel-caption {
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+        
+        .carousel-caption h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        
+        .carousel-caption .slide-btn {
+            background: var(--color-gold);
+            color: var(--color-burgundy);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-caption .slide-btn:hover {
+            background: var(--color-softgold);
+            color: var(--color-burgundy);
+        }
+        /* Swiper Navigation and Pagination */
+        
+        .main-slider .swiper-button-next,
+        .main-slider .swiper-button-prev {
+            color: var(--color-gold);
+            transition: color 0.2s ease;
+        }
+        
+        .main-slider .swiper-button-next:hover,
+        .main-slider .swiper-button-prev:hover {
+            color: var(--color-white);
+        }
+        
+        .main-slider .swiper-pagination-bullet {
+            background: var(--color-white);
+            opacity: 0.7;
+        }
+        
+        .main-slider .swiper-pagination-bullet-active {
+            background: var(--color-gold);
+            opacity: 1;
+        }
+        /* END: CAROUSEL STYLES */
+        
+        body {
+            background: #000;
+            color: #000000;
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: start;
+            padding: 50px 80px;
+        }
+        
+        .content {
+            max-width: 500px;
+        }
+        
+        .heading {
+            font-size: 42px;
+            font-weight: 400;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        
+        .subheading {
+            font-size: 40px;
+            font-weight: 400;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+        
+        .desc {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+        
+        .book-call {
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        
+        .call-number {
+            color: #e53935;
+            font-size: 23px;
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .read-more-btn {
+            display: inline-block;
+            border: 2px solid #000000;
+            background: none;
+            color: #000000;
+            padding: 12px 30px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+        
+        .read-more-btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        .hotel-img {
+            width: 540px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.65);
+        }
+        
+        body {
+            background: #191919;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+        
+        .testimonial-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #232323 0%, #151515 100%);
+            color: #fff;
+            padding: 60px 16px;
+        }
+        
+        .testimonial-container {
+            background: rgba(30, 30, 30, 0.88);
+            max-width: 740px;
+            width: 100%;
+            box-shadow: 0 8px 36px rgba(0, 0, 0, 0.47);
+            border-radius: 20px;
+            padding: 56px 38px 42px 38px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .testimonial-container:before {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 0;
+            height: 8px;
+            background: rgba(220, 53, 69, 0.18);
+            border-radius: 10px;
+        }
+        
+        .testimonial-quote-mark {
+            font-size: 48px;
+            color: #e53935;
+            font-family: 'Georgia', serif;
+            line-height: 1;
+        }
+        /* === CORRECTED SLIDER STYLES START === */
+        
+        .testimonial-slider-content {
+            display: grid;
+            /* Use Grid to layer slides */
+            align-items: center;
+            min-height: 150px;
+            /* Set a min-height to avoid layout shifts */
+        }
+        
+        .testimonial-slide {
+            grid-area: 1 / 1 / 2 / 2;
+            /* Place all slides in the same cell */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+        }
+        
+        .testimonial-slide.active-slide {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* === CORRECTED SLIDER STYLES END === */
+        
+        .testimonial-text {
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.5;
+            margin: 22px 0 36px 0;
+            letter-spacing: 0.01em;
+        }
+        
+        .testimonial-user-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .testimonial-avatar {
+            background: #32dfe3;
+            color: #fff;
+            font-size: 22px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.10);
+            border: 3px solid #fff;
+            margin: 0 3px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .testimonial-avatar:nth-child(2) {
+            background: #ad4ee4;
+        }
+        
+        .testimonial-avatar:nth-child(3) {
+            background: #63c16b;
+        }
+        
+        .testimonial-avatar.active,
+        .testimonial-avatar:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 22px rgba(229, 57, 53, 0.4);
+        }
+        
+        .testimonial-author {
+            font-size: 15px;
+            color: #e53935;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            text-align: center;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        /* START: Room Booking Section Styles */
+        
+        .room-booking-section {
+            background: #000000;
+            color: #ffffff;
+            padding: 80px 0;
+            font-family: 'Georgia', serif;
+        }
+        
+        .room-booking-section .booking-title-block {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .booking-main-title {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 2.5em;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+        
+        .booking-subtitle {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 1.1em;
+            color: #cccccc;
+            margin: 0;
+        }
+        
+        .booking-btn-main {
+            display: inline-block;
+            background: #e53935;
+            color: #ffffff;
+            padding: 12px 35px;
+            font-size: 1em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 2px;
+            margin-top: 30px;
+            transition: background 0.3s ease;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .booking-btn-main:hover {
+            background: #c62828;
+        }
+        
+        .booking-grid-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            flex-wrap: nowrap;
+            /* Prevent wrapping on desktop */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .booking-column {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            /* Prevent columns from shrinking */
+        }
+        
+        .booking-column.side {
+            width: 25%;
+        }
+        
+        .booking-column.center {
+            width: 50%;
+        }
+        
+        .booking-content-box {
+            background: #000000;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #222;
+        }
+        
+        .booking-label {
+            color: #e53935;
+            font-size: 0.9em;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .booking-item-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 0 0 25px 0;
+            color: #fff;
+        }
+        
+        .booking-btn-secondary {
+            display: inline-block;
+            border: 2px solid #e53935;
+            background: #e53935;
+            color: #ffffff;
+            padding: 10px 28px;
+            font-size: 0.9em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: background 0.3s ease, color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .booking-btn-secondary:hover {
+            background: #111;
+            color: #e53935;
+        }
+        
+        .booking-image-small,
+        .booking-image-large {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        
+        .booking-image-small {
+            height: 220px;
+        }
+        
+        .booking-image-large {
+            height: 500px;
+            /* 280px for text box + 220px for image */
+        }
+        /* END: Room Booking Section Styles */
+        /* Responsive */
+        
+        @media (max-width: 1024px) {
+            .theme-hero-cards {
+                gap: 20px;
+            }
+            .theme-hero-card {
+                width: 90vw;
+                min-width: 230px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .main-box {
+                flex-direction: column;
+                gap: 18px;
+                align-items: center;
+            }
+            nav.main-menu ul.navigation {
+                justify-content: center;
+            }
+            .fact-row {
+                flex-direction: column;
+            }
+            .why-block {
+                max-width: 320px !important;
+                margin: 12px auto !important;
+            }
+            .footer-col {
+                flex: 1 1 100%;
+                min-width: auto;
+                margin-bottom: 28px;
+            }
+            .header-top .auto-container {
+                flex-direction: column;
+                gap: 6px;
+            }
+            /* Carousel Responsive */
+            .main-slider .swiper-slide {
+                height: 450px;
+            }
+            .carousel-caption h2 {
+                font-size: 2.2rem;
+            }
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+            /* Booking Section Responsive */
+            .booking-grid-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .booking-column.side,
+            .booking-column.center {
+                width: 100%;
+                max-width: 500px;
+            }
+            .booking-image-large {
+                height: auto;
+                max-height: 450px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hotel-img {
+                width: 100%;
+                margin-top: 35px;
+            }
+        }
+        
+        @media (max-width: 700px) {
+            .theme-hero-main {
+                font-size: 1.45em;
+            }
+            .theme-hero-section {
+                padding: 28px 1vw 28px 2vw;
+            }
+            .theme-hero-cards {
+                flex-direction: column;
+                gap: 26px;
+            }
+            .theme-hero-card {
+                width: 98vw;
+                max-width: 400px;
+            }
+        }
+        
+        @media (max-width: 650px) {
+            .testimonial-container {
+                padding: 30px 18px 28px 18px;
+            }
+            .testimonial-text {
+                font-size: 20px;
+            }
+            .testimonial-slider-content {
+                min-height: 180px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .top-notch-section {
+                padding: 36px 6vw 28px 6vw;
+                max-width: 98vw;
+            }
+            .top-notch-main {
+                font-size: 1.45em;
+            }
+            .top-notch-subtitle {
+                font-size: 1.07em;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .inner-banner h1 {
+                font-size: 2.1rem;
+                letter-spacing: 3px;
+            }
+            .about-section h3 {
+                font-size: 1.8rem;
+            }
+            .fact-num {
+                font-size: 3rem;
+            }
+            .fact-label {
+                font-size: 1.1rem;
+            }
+            .why-us .title-box h2 {
+                font-size: 2.3rem;
+            }
+            /* Carousel Responsive */
+            .main-slider .swiper-slide {
+                height: 350px;
+            }
+            .carousel-caption h2 {
+                font-size: 1.8rem;
+            }
+            /* Booking Section Responsive */
+            .booking-main-title {
+                font-size: 2em;
+            }
+            .booking-item-title {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+    <style>
+        /* Modern Preloader Styles */
+        
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #800020, #31572C);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+        
+        .preloader-content {
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #800020, #31572C);
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        /* NEW: logo-bg to wrap each image */
+        
+        .logo-bg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #800020, #31572C);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        
+        .logo-container img {
+            max-height: 180px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: transparent;
+            position: relative;
+            z-index: 2;
+            /* Remove any unwanted image backgrounds if they exist */
+        }
+        
+        .logo-container img:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .preloader-text {
+            color: white;
+            margin-top: 40px;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-align: center;
+            max-width: 80%;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        /* Animated Background Elements */
+        
+        .preloader-bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            z-index: 1;
+        }
+        
+        .element-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -100px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .element-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -80px;
+            left: -80px;
+            animation: float 12s infinite ease-in-out reverse;
+        }
+        
+        .element-3 {
+            width: 150px;
+            height: 150px;
+            top: 30%;
+            left: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, -30px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-15px, 20px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(10px, 15px) rotate(3deg);
+            }
+        }
+        /* Loading Animation */
+        
+        .loading-animation {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 30px auto;
+        }
+        
+        .loading-animation:before,
+        .loading-animation:after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        .loading-animation:before {
+            width: 100%;
+            height: 100%;
+            border: 5px solid #be9b65;
+            border-top-color: transparent;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        .loading-animation:after {
+            width: 70%;
+            height: 70%;
+            border: 5px solid #FFDFA5;
+            border-bottom-color: transparent;
+            top: 15%;
+            left: 15%;
+            animation: spin 1s linear infinite reverse;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        #preloader.preloader-exit {
+            opacity: 0;
+            visibility: hidden;
+        }
+        /* Simulated Content Reveal for Demo */
+        
+        body.loaded .site-content {
+            opacity: 1;
+            transition: opacity 0.7s;
+        }
+        
+        .site-content {
+            opacity: 0;
+            transition: opacity 0.7s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Preloader -->
+    <div id="preloader">
+        <div class="preloader-bg-element element-1"></div>
+        <div class="preloader-bg-element element-2"></div>
+        <div class="preloader-bg-element element-3"></div>
+
+        <div class="preloader-content">
+            <div class="loading-animation"></div>
+            <div class="logo-container">
+                <img src="images/imperia.png" alt="Hotel Imperia Logo" onclick="loadFullSite()" />
+                <img src="images/convention.png" alt="Kongara Conventions Logo" onclick="loadConventionHall()" />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <header class="main-header">
+            <div class="header-top">
+                <div class="auto-container">
+                    <div class="top-left">
+                        <ul class="top-info">
+                            <li><i class="icon far fa-clock"></i> Check In - CheckOut Time: 12:00 pm to 11:00am</li>
+                        </ul>
+                    </div>
+                    <div class="top-right">
+                        <ul class="top-info">
+                            <li><a href="tel:9505366688"><i class="icon far fa-phone"></i> +91 9505366688</a></li>
+                            <li><a href="mailto:kongaraconventions@gmail.com"><i class="icon far fa-envelope"></i> kongaraconventions@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="header-upper">
+                <div class="auto-container">
+                    <div class="main-box">
+                        <div class="logo-box">
+                            <div class="logo">
+                                <a href="/" title="Hotel Imperia"><img src="images/logo.png" alt="Hotel Imperia Logo" /></a>
+                            </div>
+                        </div>
+                        <div class="nav-box">
+                            <nav class="main-menu">
+                                <ul class="navigation">
+                                    <li class="current"><a href="index.html">Home</a></li>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="menu.html">Menu</a></li>
+                                    <li><a href="gallery.html">Gallery</a></li>
+                                    <li><a href="convention-hall.html">Convention Hall</a></li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="main-slider-section">
+            <div class="swiper main-slider">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" style="background-image:url(images/roomthe.jpg)">
+                        <div class="auto-container">
+                            <div class="carousel-caption">
+                                <h2>Experience Unmatched Comfort</h2>
+                                <p>Spacious and elegantly designed rooms for a relaxing stay.</p>
+                                <a href="G" class="slide-btn">Explore Rooms</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide" style="background-image:url(images/hostthe.jpg)">
+                        <div class="auto-container">
+                            <div class="carousel-caption">
+                                <h2>Host Memorable Events</h2>
+                                <p>Our convention hall is perfect for weddings, conferences, and more.</p>
+                                <a href="convention-hall.html" class="slide-btn">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide" style="background-image:url(images/foodthe.jpg)">
+                        <div class="auto-container">
+                            <div class="carousel-caption">
+                                <h2>For the Love of Delicious Food</h2>
+                                <p>Discover a range of exquisite dishes prepared by our expert chefs.</p>
+                                <a href="menu.html" class="slide-btn">View Menu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+        <div style="background:#FFDFA5; padding:20px; margin-bottom: 30px;">
+        </div>
+        <section class="theme-hero-section" aria-label="We Offer Top Notch">
+            <div class="theme-hero-flavor">FLAVORS FOR ROYALTY</div>
+            <div class="theme-hero-divider">
+                <span></span>
+                <svg width="48" height="10" viewBox="0 0 48 10" fill="none">
+      <circle cx="2" cy="5" r="2" fill="#be9b65"/>
+      <rect x="8" y="4" width="32" height="2" rx="1" fill="#be9b65"/>
+      <circle cx="46" cy="5" r="2" fill="#be9b65"/>
+    </svg>
+                <span></span>
+            </div>
+            <h2 class="theme-hero-main">We Offer Top Notch</h2>
+            <div class="theme-hero-subtitle">
+                We love you! And we endeavour to consistently bring<br>you our best.
+            </div>
+            <div class="theme-hero-cards">
+                <div class="theme-hero-card">
+                    <div class="card-image" style="background-image:url(images/room1.jpg)"></div>
+                    <div class="card-label">Ethereal</div>
+                    <a class="card-btn" href="menu.html">VIEW GALLERY</a>
+                </div>
+                <div class="theme-hero-card">
+                    <div class="card-image" style="background-image:url(images/room2.jpg)"></div>
+                    <div class="card-label">Escapade</div>
+                    <a class="card-btn" href="menu.html">VIEW GALLERY</a>
+                </div>
+                <div class="theme-hero-card">
+                    <div class="card-image" style="background-image:url(images/room3.jpg)"></div>
+                    <div class="card-label">Revolutionary</div>
+                    <a class="card-btn" href="menu.html">VIEW GALLERY</a>
+                </div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="content">
+                <h1 style="color:#e53935; letter-spacing: 0.12em; font-size:14px; margin-bottom: 10px;">OUR STORY</h1>
+                <div class="heading">About Hotel</div>
+                <div class="subheading">Imperia</div>
+                <div class="desc">
+                    Welcome to Hotel Imperia, Kommadhi's premier destination for a comfortable and affordable stay.<br> Our hotel offers clean, well-maintained rooms equipped with modern amenities to cater to every traveler's needs.<br> Whether you're
+                    visiting for business or leisure, our courteous staff is dedicated to ensuring a seamless and memorable experience.
+                </div>
+                <div class="book-call">Book Through Call</div>
+                <span class="call-number">+91 9505366688</span>
+                <a href="ab" class="read-more-btn">READ MORE</a>
+            </div>
+            <img src="images/room4.jpg" alt="Hotel Room" class="hotel-img">
+        </div>
+        <section class="testimonial-section">
+            <div class="testimonial-container">
+                <div class="testimonial-quote-mark">”</div>
+                <div class="testimonial-slider-content">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-text">
+                            "Imperia in Kommadhi offers clean, well-maintained rooms with modern amenities. The staff is courteous and ensures a comfortable stay. A great value for money option!"
+                        </div>
+                        <div class="testimonial-author">Vikas</div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-text">
+                            "Our family had a wonderful time at Hotel Imperia. The convention hall was perfect for our function and the catering was exceptional. Highly recommended for any event."
+                        </div>
+                        <div class="testimonial-author">Jagan</div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-text">
+                            "The food at their restaurant is simply divine. A must-visit for any food lover in Visakhapatnam. The ambiance and service are top-notch, making it a memorable experience."
+                        </div>
+                        <div class="testimonial-author">Kalyan</div>
+                    </div>
+                </div>
+                <div class="testimonial-user-row">
+                    <div class="testimonial-avatar" data-slide="0" style="background-color: #32dfe3;">V</div>
+                    <div class="testimonial-avatar" data-slide="1" style="background-color: #ad4ee4;">J</div>
+                    <div class="testimonial-avatar" data-slide="2" style="background-color: #63c16b;">K</div>
+                </div>
+            </div>
+        </section>
+        <section class="room-booking-section">
+            <div class="booking-title-block">
+                <h2 class="booking-main-title">Order Online From Hotel Imperia</h2>
+                <p class="booking-subtitle">We love you! And we endeavour to consistently bring you our best.</p>
+                <a href="contact-us.html" class="booking-btn-main">Book Now</a>
+            </div>
+            <div class="booking-grid-container">
+                <div class="booking-column side">
+                    <div class="booking-content-box">
+                        <div class="booking-label">Best Menu</div>
+                        <h3 class="booking-item-title">Deluxe Room & Superior Room</h3>
+                        <a href="contact-us.html" class="booking-btn-secondary">Book Now</a>
+                    </div>
+                    <img src="images/room5.jpg" alt="Deluxe Room" class="booking-image-small">
+                </div>
+                <div class="booking-column center">
+                    <img src="images/room6.jpg" alt="Hotel Imperia Room" class="booking-image-large">
+                </div>
+                <div class="booking-column side">
+                    <div class="booking-content-box">
+                        <div class="booking-label">Selected</div>
+                        <h3 class="booking-item-title">Standard Room</h3>
+                        <a href="contact-us.html" class="booking-btn-secondary">Book Now</a>
+                    </div>
+                    <img src="images/room7.jpg" alt="Standard Room" class="booking-image-small">
+                </div>
+            </div>
+        </section>
+        <footer class="main-footer">
+            <div class="upper-section">
+                <div class="auto-container">
+                    <div class="row clearfix" style="display:flex; flex-wrap:wrap; gap: 24px; justify-content: space-between;">
+                        <div class="footer-col info-col" style="flex:1 1 350px; min-width:280px;">
+                            <div class="inner">
+                                <div class="content">
+                                    <div class="logo">
+                                        <a href="/" title="Hotel Imperia"><img src="images/logo.png" alt="Hotel Imperia Logo" /></a>
+                                    </div>
+                                    <div class="info">
+                                        <ul>
+                                            <li>STBL Theatres Complex, Kommadi Junction, Madhurawada, Visakhapatnam. 530048</li>
+                                            <li><a href="mailto:kongaraconventions@gmail.com">kongaraconventions@gmail.com</a></li>
+                                            <li><a href="tel:9505366688">+91 9505366688</a></li>
+                                            <li>Check In - CheckOut Time<br />12:00 pm to 11:00am</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-col links-col" style="flex:1 1 180px; min-width:160px;">
+                            <div class="inner">
+                                <ul class="links">
+                                    <li><a href="/">Home</a></li>
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="menu.html">Menu</a></li>
+                                    <li><a href="gallery.html">Gallery</a></li>
+                                    <li><a href="convention-hall.html">Convention Hall</a></li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer-col links-col last" style="flex:1 1 180px; min-width:160px;">
+                            <div class="inner">
+                                <ul class="links">
+                                    <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+                                    <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+                                    <li><a href="https://maps.app.goo.gl/FzvLHE1xrTZ4JQmz5" target="_blank" rel="noopener">Google Map</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="auto-container" style="text-align:center;">
+                    <div class="copyright">
+                        ©
+                        <script>
+                            document.write(new Date().getFullYear());
+                        </script> Hotel Imperia. All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="scroll-to-top scroll-to-target" data-target="html" title="Back to Top" role="button" tabindex="0">
+            <span aria-hidden="true">↑</span>
+            <span class="sr-only"></span>
+        </div>
+        <script src="js/jquery.js"></script>
+        <script src="js/popper.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/jquery-ui.js"></script>
+        <script src="js/jquery.fancybox.js"></script>
+        <script src="js/swiper.js"></script>
+        <script src="js/owl.js"></script>
+        <script src="js/appear.js"></script>
+        <script src="js/wow.js"></script>
+        <script src="js/custom-script.js"></script>
+        <script>
+            // Preloader functions
+            function loadFullSite() {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('preloader-exit');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 800);
+            }
+
+            function loadConventionHall() {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('preloader-exit');
+                setTimeout(() => {
+                    window.location.href = 'convention-hall.html';
+                }, 800);
+            }
+
+            // Initialize Swiper
+            var swiper = new Swiper(".main-slider", {
+                // By removing 'effect: "fade"', Swiper defaults to "slide"
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+            });
+
+            // Testimonial slider
+            document.addEventListener('DOMContentLoaded', function() {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                const avatars = document.querySelectorAll('.testimonial-avatar');
+                let currentSlide = 0;
+                let slideInterval;
+
+                function showSlide(index) {
+                    // Remove active class from all slides and avatars
+                    slides.forEach(slide => slide.classList.remove('active-slide'));
+                    avatars.forEach(avatar => avatar.classList.remove('active'));
+                    // Add active class to the current slide and avatar
+                    slides[index].classList.add('active-slide');
+                    avatars[index].classList.add('active');
+                    currentSlide = index;
+                }
+
+                function nextSlide() {
+                    let next = (currentSlide + 1) % slides.length;
+                    showSlide(next);
+                }
+
+                function startSlider() {
+                    // Clear existing interval to prevent multiple timers
+                    clearInterval(slideInterval);
+                    // Set new interval
+                    slideInterval = setInterval(nextSlide, 6000); // Change slide every 6 seconds
+                }
+
+                avatars.forEach(avatar => {
+                    avatar.addEventListener('click', () => {
+                        const slideIndex = parseInt(avatar.getAttribute('data-slide'));
+                        showSlide(slideIndex);
+                        // Reset the automatic timer when a user interacts
+                        startSlider();
+                    });
+                });
+
+                // Initial setup
+                showSlide(0);
+                startSlider();
+            });
+        </script>
+</body>
+
+</html>

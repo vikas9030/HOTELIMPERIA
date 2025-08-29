@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>        <title>
+            Error        </title>
+        <link href="/favicon.ico?1742298184" type="image/x-icon" rel="icon"/><link href="/favicon.ico?1742298184" type="image/x-icon" rel="shortcut icon"/> 
+        <link rel="stylesheet" href="/css/style.css?1667473260"/>        <link rel="stylesheet" href="/css/bootstrap.min.css?1641826073"/>        <link rel="stylesheet" href="/css/mdb.min.css?1641826073"/>
+                            </head>
+    <body class="OrdBg">
+        <main class="content-main container d-flex justify-content-center mx-auto h-100 align-items-center">
+            <div class="mt-5 errorpagecls">
+                <div class="row">
+                    <div class="col-md-12 text-center float-md-none mx-auto">
+                        <img src="/img/404.gif?1750967913" class="img-fluid wow fadeIn" alt="Error 404" style="visibility: visible; animation-name: fadeIn;"/>                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-12 text-center mb-5">
+                        <h2 class="h2-responsive wow fadeIn mb-4" data-wow-delay="0.2s" style="font-weight: 500; visibility: visible; animation-name: fadeIn; animation-delay: 0.2s;">Oops! This obviously isn't a page you were looking for.</h2>
+                        <p class="wow fadeIn" data-wow-delay="0.4s" style="font-size: 1.25rem; visibility: visible; animation-name: fadeIn; animation-delay: 0.4s;">It seems you have ended up at the wrong address of your outlet.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
